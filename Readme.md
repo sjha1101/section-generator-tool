@@ -36,7 +36,7 @@ Every frontend developer knows this pain:
 
 Download the `.exe` and run it directly — no Node.js or npm required.
 
-🔗 [Download Section Generator V2.0](https://lnkd.in/g8TJeQ3m)
+🔗 [Download Section Generator V2.0](https://surbhi080.gumroad.com/l/ftxmit)
 
 ---
 
