@@ -1,0 +1,834 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Authentic Wood Palette */
+  --wood-dark: #23140b;
+  --wood-mid: #3d2417;
+  --wood-light: #5a3d2b;
+
+  /* Gold/Amber Accents */
+  --accent: #d4a373;
+  --accent-glow: rgba(212, 163, 115, 0.2);
+  --text-main: #e9dcc9;
+  --text-dim: #a68a74;
+  /* Increased brightness for readability */
+  --text-muted: #6b4c35;
+
+  /* Functional Colors */
+  --green: #89b068;
+  --red: #af5b5b;
+
+  /* Skeuomorphic Details */
+  --inner-bevel:
+    inset 0 2px 4px rgba(0, 0, 0, 0.5),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.05);
+  --outer-lift: 0 15px 35px rgba(0, 0, 0, 0.7);
+  --r-lg: 24px;
+  --r: 12px;
+  --mono: "DM Mono", monospace;
+  --ui: "DM Sans", sans-serif;
+  --display: "Playfair Display", serif;
+}
+
+body {
+  font-family: var(--ui);
+  background-color: var(--wood-dark);
+  background-image:
+    radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.4) 100%),
+    url("https://www.transparenttextures.com/patterns/wood-pattern.png"),
+    linear-gradient(to right, rgba(0, 0, 0, 0.3) 1px, transparent 1px);
+  background-size:
+    auto,
+    120px 100%,
+    auto;
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-size:
+    auto,
+    auto,
+    120px 100%;
+  background-attachment: fixed;
+}
+
+/* ── HEADER ── */
+.header {
+  text-align: center;
+  margin-bottom: 50px;
+  z-index: 1;
+}
+.css-panel {
+  display: none;
+}
+
+.css-panel.open {
+  display: block;
+}
+.js-hint {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--text3);
+  font-family: var(--mono);
+  opacity: 0.6;
+}
+
+.js-token-sub {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 4px;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--wood-light);
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-family: var(--display);
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--text-main);
+  text-shadow: 3px 3px 0px rgba(0, 0, 0, 0.8);
+  margin-bottom: 10px;
+}
+
+h1 .accent {
+  color: var(--accent);
+  text-shadow: 0 0 15px var(--accent-glow);
+}
+
+.sub {
+  color: var(--text-dim);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+.app {
+  width: 100%;
+  max-width: 680px;
+  z-index: 1;
+}
+
+.card {
+  background-image:
+    url("https://www.transparenttextures.com/patterns/dark-wood.png"),
+    linear-gradient(to right, rgba(0, 0, 0, 0.2) 1px, transparent 1px),
+    radial-gradient(circle at center, var(--wood-mid) 0%, var(--wood-dark) 100%);
+
+  backdrop-filter: blur(12px);
+  border: 2px solid var(--wood-light);
+  border-radius: var(--r-lg);
+  padding: 40px;
+  box-shadow: var(--outer-lift);
+  animation: fadeUp 0.5s ease-out;
+}
+
+.card-title {
+  font-family: var(--display);
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.card-sub {
+  color: var(--text-dim);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+.step-track {
+  display: flex;
+  align-items: center;
+  margin-bottom: 40px;
+  justify-content: space-between;
+}
+
+.step-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-bubble {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #321d12, #1b0e08);
+  border: 1px solid var(--wood-light);
+  box-shadow:
+    4px 4px 8px #150a05,
+    -1px -1px 2px #4a2c1d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--text-muted);
+  transition: all 0.3s ease;
+}
+
+.step-bubble.active {
+  color: var(--accent);
+  border-color: var(--accent);
+  box-shadow:
+    0 0 20px var(--accent-glow),
+    inset 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.step-label {
+  font-size: 10px;
+  font-family: var(--mono);
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.step-label.active {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.step-rail {
+  flex: 1;
+  height: 2px;
+  background: var(--wood-light);
+  margin: 0 10px;
+  margin-bottom: 20px;
+}
+
+.label {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  display: block;
+}
+
+input[type="text"] {
+  width: 100%;
+  background: #1a0f0a;
+  border: 1px solid var(--wood-mid);
+  border-radius: var(--r);
+  padding: 14px;
+  color: var(--text-main);
+  margin-bottom: 16px;
+  font-family: var(--ui);
+  font-size: 14px;
+  box-shadow: var(--inner-bevel);
+  transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.place-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  margin-bottom: 25px;
+}
+
+.place-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--wood-mid);
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--inner-bevel);
+  color: var(--text-dim);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.place-btn .pi {
+  font-size: 16px;
+  color: var(--text-muted);
+}
+
+/* Hover State */
+.place-btn:hover {
+  border-color: var(--accent);
+  background: rgba(212, 163, 115, 0.05);
+}
+.place-btn.sel {
+  background: rgba(212, 163, 115, 0.1);
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow:
+    var(--inner-bevel),
+    0 0 10px var(--accent-glow);
+}
+
+.place-btn.sel .pi {
+  color: var(--accent);
+}
+.btn-primary {
+  width: 100%;
+  background-image: url("https://www.transparenttextures.com/patterns/dark-wood.png");
+  background-blend-mode: multiply;
+  background-color: var(--accent);
+  color: #23140b;
+  border: 1.5px solid #1a0f0a;
+  border-radius: var(--r);
+  padding: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow:
+    0 5px 0 #1a0f0a,
+    inset 0 1px 1px rgba(255, 255, 255, 0.3),
+    0 8px 15px rgba(0, 0, 0, 0.5);
+
+  transition: all 0.1s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary:hover {
+  filter: brightness(1.1);
+  box-shadow:
+    0 4px 0 #1a0f0a,
+    0 0 15px var(--accent-glow);
+}
+
+.btn-primary:active {
+  transform: translateY(3px);
+  box-shadow:
+    0 2px 0 #1a0f0a,
+    inset 0 2px 5px rgba(0, 0, 0, 0.5);
+}
+
+#p3 .btn-primary:not(.btn-sm) {
+  background-image:
+    url("https://www.transparenttextures.com/patterns/dark-wood.png"),
+    linear-gradient(
+      to bottom,
+      rgba(212, 163, 115, 0.9),
+      rgba(166, 124, 82, 0.95)
+    );
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+.loading,
+.scan-stats,
+.err {
+  display: none;
+}
+.scan-stats.show {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  animation: fadeIn 0.4s ease;
+}
+
+.loading.show {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--accent);
+  margin-bottom: 15px;
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-dim);
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--wood-mid);
+  border-radius: 8px;
+  padding: 6px 12px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.stat b {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-weight: 500;
+}
+.spin {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--wood-light);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.sec-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--wood-mid);
+  border-radius: var(--r);
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-bottom: 8px;
+  box-shadow: var(--inner-bevel);
+}
+
+.sec-item:hover {
+  background: rgba(212, 163, 115, 0.05);
+  border-color: var(--accent);
+}
+
+.sec-item.sel {
+  background: rgba(212, 163, 115, 0.1);
+  border-color: var(--accent);
+  box-shadow:
+    var(--inner-bevel),
+    0 0 10px var(--accent-glow);
+}
+.sec-num {
+  min-width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--wood-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-family: var(--mono);
+  color: var(--accent);
+  border: 1px solid var(--wood-mid);
+}
+
+.sec-tag {
+  font-size: 10px;
+  font-family: var(--mono);
+  color: var(--accent);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--accent-glow);
+}
+.field {
+  margin-bottom: 24px;
+}
+
+input[type="text"] {
+  width: 100%;
+  background: #1a0f0a;
+  border: 1px solid var(--wood-mid);
+  border-radius: var(--r);
+  padding: 14px;
+  color: var(--text-main);
+  font-family: var(--ui);
+  font-size: 14px;
+  box-shadow: var(--inner-bevel);
+  transition: all 0.3s ease;
+}
+
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #23140b;
+  box-shadow:
+    var(--inner-bevel),
+    0 0 8px var(--accent-glow);
+}
+
+.btn-ghost {
+  display: flex;
+  gap: 2px;
+  background: transparent;
+  border: 1px solid var(--wood-light);
+  color: var(--text-dim);
+  padding: 14px 24px;
+  flex-direction: row;
+  border-radius: var(--r);
+  font-family: var(--ui);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.02);
+}
+.js-token {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--wood-mid);
+  border-radius: var(--r);
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: var(--inner-bevel);
+  transition: border-color 0.2s;
+}
+
+.js-token-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.js-kind {
+  font-size: 9px;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--wood-dark);
+  color: var(--accent);
+  border: 1px solid var(--accent-glow);
+}
+
+.js-original {
+  font-size: 11px;
+  font-family: var(--mono);
+  color: var(--text-dim);
+}
+
+.js-input-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.js-reset {
+  background: transparent;
+  border: 1px solid var(--wood-light);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.js-reset:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.toggle-group {
+  display: flex;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--wood-mid);
+  margin-bottom: 24px;
+}
+
+.toggle-opt {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text-dim);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+}
+
+.toggle-opt.sel {
+  background: var(--accent);
+  color: var(--wood-dark);
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.notice {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--r);
+  margin-bottom: 20px;
+  font-size: 13px;
+  line-height: 1.5;
+  background: rgba(212, 163, 115, 0.05); /* Tinted with gold */
+  border: 1px solid var(--accent-glow);
+  color: var(--text-main);
+}
+
+.notice-icon {
+  font-size: 18px;
+}
+
+.notice strong {
+  color: var(--accent);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.chip {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--wood-mid);
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-family: var(--mono);
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: var(--inner-bevel);
+}
+
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--text-main);
+}
+
+.chip.edited {
+  border-color: var(--accent);
+  background: rgba(212, 163, 115, 0.1);
+  color: var(--accent);
+}
+#chipList div[style*="font-size:9px"] {
+  width: 100%;
+  margin-top: 16px !important;
+  margin-bottom: 8px !important;
+  font-weight: 700;
+  opacity: 0.8;
+}
+.css-panel {
+  background: var(--wood-dark);
+  border: 1px solid var(--wood-light);
+  border-radius: var(--r);
+  padding: 20px;
+  margin-top: 15px;
+  box-shadow: var(--outer-lift);
+}
+
+.css-panel-cls {
+  font-family: var(--mono);
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.ta-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  text-align: center;
+}
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--wood-mid);
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: var(--inner-bevel);
+}
+
+.file-item:hover {
+  border-color: var(--accent);
+  background: rgba(212, 163, 115, 0.05);
+}
+
+.file-item.sel {
+  border-color: var(--accent);
+  background: rgba(212, 163, 115, 0.1);
+  box-shadow:
+    var(--inner-bevel),
+    0 0 10px var(--accent-glow);
+}
+
+.file-item .fname {
+  font-size: 13px;
+  font-family: var(--mono);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.file-item .fpath {
+  font-size: 10px;
+  color: var(--text-muted);
+  margin-left: auto;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.terminal {
+  background: #0d0805;
+  border: 1.5px solid #1a0f0a;
+  border-radius: 12px;
+  margin-top: 25px;
+  box-shadow: var(--inner-bevel);
+  overflow: hidden;
+}
+
+.term-bar {
+  background: #1a0f0a;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--wood-mid);
+  display: flex;
+  gap: 6px;
+}
+
+.term-body {
+  padding: 15px;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: #89b068;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.sum-card {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--wood-mid);
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: var(--inner-bevel);
+}
+
+.sum-label {
+  font-size: 9px;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.sum-val {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.ta {
+  margin-top: 12px;
+  width: 100%;
+  height: 100px;
+
+  background: #1a0f0a !important;
+  border: 1px solid var(--wood-mid) !important;
+  color: #89b068 !important;
+  font-family: var(--mono);
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: var(--inner-bevel);
+}
+.bg-glow,
+body::before {
+  z-index: -1;
+  pointer-events: none;
+}
+
+.header,
+.app {
+  position: relative;
+  z-index: 10;
+}
+
+.close-btn {
+  position: relative;
+  z-index: 20;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 5px;
+  color: var(--text-main);
+}
+.css-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 15px;
+  border-bottom: 1px solid var(--wood-mid);
+  padding-bottom: 10px;
+}
+.close-btn:hover {
+  color: var(--red);
+}
+.btn-primary.btn-sm,
+.btn-ghost.btn-sm {
+  padding: 10px 20px;
+  font-size: 12px;
+}

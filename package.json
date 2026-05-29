@@ -1,0 +1,54 @@
+{
+  "name": "section-generator",
+  "version": "2.0.0",
+  "description": "Smart frontend section cloning and project automation tool",
+  "author": "Surbhi Jha",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "bundle": "node build.js",
+    "build": "npm run bundle && electron-builder --win",
+    "build:mac": "npm run bundle && electron-builder --mac",
+    "build:linux": "npm run bundle && electron-builder --linux"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0-rc.12",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "electron": "^36.0.0",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.12"
+  },
+  "build": {
+    "appId": "com.section.generator",
+    "productName": "Section Generator",
+    "asar": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "core.bundle.cjs",
+      "preload.js",
+      "index.html",
+      "style.css"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": null
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "mac": {
+      "target": "dmg"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
+}

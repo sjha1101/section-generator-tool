@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Section Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+    <div class="bg-glow"></div>
+
+    <div class="header">
+      <div class="badge"><span class="badge-dot"></span>v2.0 · Smart Clone</div>
+      <h1>Section <span class="accent">Generator</span></h1>
+      <p class="sub">Clone · Style · Script · Output — guided workflow</p>
+    </div>
+
+    <div class="app">
+      <!-- ── Step track ── -->
+      <div class="step-track" id="stepTrack">
+        <div class="step-node">
+          <div class="step-bubble active" id="b1">1</div>
+          <div class="step-label active" id="n1">File</div>
+        </div>
+        <div class="step-rail" id="r1"></div>
+        <div class="step-node">
+          <div class="step-bubble" id="b2">2</div>
+          <div class="step-label" id="n2">Section</div>
+        </div>
+        <div class="step-rail" id="r2"></div>
+        <div class="step-node">
+          <div class="step-bubble" id="b3">3</div>
+          <div class="step-label" id="n3">CSS</div>
+        </div>
+        <div class="step-rail" id="r3"></div>
+        <div class="step-node">
+          <div class="step-bubble" id="b4">4</div>
+          <div class="step-label" id="n4">JS</div>
+        </div>
+        <div class="step-rail" id="r4"></div>
+        <div class="step-node">
+          <div class="step-bubble" id="b5">5</div>
+          <div class="step-label" id="n5">Output</div>
+        </div>
+      </div>
+
+      <!-- ── Page 1: File ── -->
+      <div class="page active" id="p1">
+        <div class="card">
+          <div class="card-title">Project file</div>
+          <div class="card-sub">
+            Enter the absolute path to your HTML file. We'll scan all sections,
+            CSS, and JS files in that directory.
+          </div>
+          <div class="err" id="e1"></div>
+
+          <!-- NEW: path hint strip -->
+          <div
+            class="path-hint"
+            id="pathHint"
+            style="
+              display: none;
+              font-family: var(--mono);
+              font-size: 11px;
+              color: var(--text3);
+              background: rgba(255, 255, 255, 0.04);
+              border: 1px solid rgba(255, 255, 255, 0.08);
+              border-radius: 6px;
+              padding: 8px 12px;
+              margin-bottom: 12px;
+              word-break: break-all;
+              line-height: 1.6;
+            "
+          >
+            <span id="pathHintDir" style="color: var(--text3)"></span
+            ><span
+              id="pathHintFile"
+              style="color: var(--amber); font-weight: 600"
+            ></span>
+          </div>
+
+          <div class="field">
+            <label class="label">HTML file path</label>
+            <input
+              type="text"
+              id="htmlPath"
+              placeholder="/Users/you/project/index.html  or  D:\project\index.html"
+              autocomplete="off"
+              spellcheck="false"
+              oninput="previewPath()"
+              onkeydown="if (event.key === 'Enter') doScan();"
+            />
+          </div>
+          <div class="loading" id="scanning">
+            <div class="spin"></div>
+            Scanning project…
+          </div>
+          <div class="scan-stats" id="scanStats">
+            <div class="stat">🎨 <b id="cCSS">0</b> CSS</div>
+            <div class="stat">📄 <b id="cHTML">0</b> HTML</div>
+            <div class="stat">⚡ <b id="cJS">0</b> JS</div>
+            <div class="stat">🧩 <b id="cSEC">0</b> sections</div>
+          </div>
+          <button
+            class="btn btn-primary btn-full"
+            id="btnScan"
+            onclick="doScan()"
+          >
+            Scan project →
+          </button>
+        </div>
+      </div>
+
+      <!-- ── Page 2: Section ── -->
+      <div class="page" id="p2">
+        <div class="card">
+          <div class="card-title">Choose section to clone</div>
+          <div class="card-sub">
+            Pick the base section. We'll copy its HTML structure, then walk you
+            through CSS and JS customization.
+          </div>
+          <div class="err" id="e2"></div>
+          <div class="sec-list" id="secList"></div>
+          <div class="divider"></div>
+          <div class="field">
+            <label class="label">New section name</label>
+            <input
+              type="text"
+              id="newName"
+              placeholder="e.g. Special Offers"
+              oninput="autoId()"
+            />
+          </div>
+          <div class="field">
+            <label class="label">
+              New section ID
+              <span
+                style="color: var(--text3); font-size: 9px; margin-left: 4px"
+                >auto-generated</span
+              >
+            </label>
+            <input
+              type="text"
+              id="newId"
+              placeholder="special-offers-section"
+              style="font-family: var(--mono)"
+            />
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ghost" onclick="go(1)">← Back</button>
+            <button class="btn btn-primary" onclick="go(3)">Continue →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Page 3: CSS ── -->
+      <div class="page" id="p3">
+        <div class="card">
+          <div class="card-title">CSS customization</div>
+          <div class="card-sub">
+            Do you want to override any styles for the cloned section? Click a
+            class chip to edit its CSS. Leave everything as-is to preserve
+            original styles.
+          </div>
+          <div class="err" id="e3"></div>
+          <div class="loading" id="cssLoading">
+            <div class="spin"></div>
+            Loading classes…
+          </div>
+          <div id="cssToggleWrap">
+            <label class="label">Want to change CSS for this clone?</label>
+            <div class="toggle-group">
+              <div class="toggle-opt" id="cssNo" onclick="setCSSMode(false)">
+                <span class="ico">⚡</span>No changes
+              </div>
+              <div class="toggle-opt" id="cssYes" onclick="setCSSMode(true)">
+                <span class="ico">🎨</span>Yes, customize
+              </div>
+            </div>
+          </div>
+          <div id="cssEditWrap" style="display: none">
+            <label class="label">Classes in section — click to edit</label>
+            <div class="chips" id="chipList"></div>
+            <div class="css-panel" id="cssPanel">
+              <div class="css-panel-head">
+                <span class="css-panel-cls" id="panelCls"></span>
+                <button class="close-btn" onclick="closePanel()">✕</button>
+              </div>
+              <textarea
+                class="ta"
+                id="panelTa"
+                placeholder="color: red;&#10;padding: 20px;&#10;font-size: 16px;"
+              ></textarea>
+              <div class="ta-actions">
+                <button class="btn btn-ghost btn-sm" onclick="clearPanel()">
+                  Clear
+                </button>
+                <button class="btn btn-primary btn-sm" onclick="savePanel()">
+                  Save override
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-ghost" onclick="go(2)">← Back</button>
+            <button class="btn btn-primary" onclick="go(4)">Continue →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Page 4: JS ── -->
+      <div class="page" id="p4">
+        <div class="card">
+          <div class="card-title">JavaScript</div>
+          <div class="card-sub">
+            We detected whether this section has related JS logic. Choose how to
+            handle it for your clone.
+          </div>
+          <div class="err" id="e4"></div>
+          <div class="loading" id="jsLoading">
+            <div class="spin"></div>
+            Detecting JS logic…
+          </div>
+
+          <!-- No JS found -->
+          <div class="no-js-box" id="jsNoneBox" style="display: none">
+            <span class="emo">⚡</span>
+            No JavaScript detected for this section.<br />
+            <span style="font-size: 12px; color: var(--text3)"
+              >The clone will be HTML + CSS only.</span
+            >
+          </div>
+
+          <!-- JS found -->
+          <div id="jsHasBox" style="display: none">
+            <div class="notice info">
+              <span class="notice-icon">💡</span>
+              <div>
+                <strong>JS detected</strong> — choose how to handle it for the
+                new section:
+              </div>
+            </div>
+            <label class="label">JS mode</label>
+            <div class="toggle-group" style="margin-bottom: 20px">
+              <div
+                class="toggle-opt"
+                id="jsSameTab"
+                onclick="setJSMode('same')"
+              >
+                <span class="ico">♻️</span>Same as section
+              </div>
+              <div
+                class="toggle-opt"
+                id="jsCustomTab"
+                onclick="setJSMode('custom')"
+              >
+                <span class="ico">✏️</span>Write my own
+              </div>
+            </div>
+
+            <!-- Auto mode: token list -->
+            <div id="jsSameView">
+              <div class="notice ok">
+                <span class="notice-icon">✓</span>
+                <div>
+                  <strong>Smart copy:</strong> Same logic will be used, with
+                  identifiers updated to match your new section.
+                </div>
+              </div>
+              <div class="js-token-list" id="jsTokenList"></div>
+            </div>
+
+            <!-- Custom mode: editor -->
+            <div id="jsCustomView" style="display: none">
+              <label class="label">Your custom JavaScript</label>
+              <textarea
+                class="ta"
+                id="jsCustomEditor"
+                style="min-height: 260px"
+                placeholder="// Write your custom JS here for the new section&#10;const section = document.getElementById('your-new-id');"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-ghost" onclick="go(3)">← Back</button>
+            <button class="btn btn-primary" onclick="go(5)">Continue →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Page 5: Output ── -->
+      <div class="page" id="p5">
+        <div class="card">
+          <div class="card-title">Output destination</div>
+          <div class="card-sub">Where should the generated files go?</div>
+          <div class="err" id="e5"></div>
+
+          <label class="label">Output mode</label>
+          <div class="toggle-group">
+            <div class="toggle-opt" id="tabNew" onclick="setMode('new')">
+              <span class="ico">✦</span>New file
+            </div>
+            <div class="toggle-opt" id="tabExist" onclick="setMode('existing')">
+              <span class="ico">↩</span>Inject into existing
+            </div>
+          </div>
+
+          <!-- New file inputs -->
+          <div id="newFileWrap">
+            <div class="field">
+              <label class="label">HTML filename</label>
+              <input
+                type="text"
+                id="newHtmlFile"
+                placeholder="my-section.html"
+                style="font-family: var(--mono)"
+              />
+            </div>
+            <div id="newCssFileWrap" style="display: none" class="field">
+              <label class="label">
+                CSS filename
+                <span style="color: var(--amber); font-size: 9px"
+                  >has overrides</span
+                >
+              </label>
+              <input
+                type="text"
+                id="newCssFile"
+                placeholder="my-section.css"
+                style="font-family: var(--mono)"
+              />
+            </div>
+            <div id="newJsFileWrap" style="display: none" class="field">
+              <label class="label">
+                JS filename
+                <span style="color: var(--green); font-size: 9px"
+                  >has JS logic</span
+                >
+              </label>
+              <input
+                type="text"
+                id="newJsFile"
+                placeholder="my-section.js"
+                style="font-family: var(--mono)"
+              />
+            </div>
+          </div>
+
+          <!-- Inject into existing -->
+          <div id="existWrap" style="display: none">
+            <label class="label">Choose HTML file to inject into</label>
+            <div
+              class="file-list"
+              id="htmlFileList"
+              style="margin-bottom: 16px"
+            ></div>
+
+            <div id="placementWrap" style="display: none">
+              <div class="divider"></div>
+              <label class="label" style="margin-bottom: 10px">Placement</label>
+              <div class="place-row">
+                <div
+                  class="place-btn sel"
+                  id="plBefore"
+                  onclick="setPlace('before')"
+                >
+                  <span class="pi">⬆</span>Before
+                </div>
+                <div class="place-btn" id="plAfter" onclick="setPlace('after')">
+                  <span class="pi">⬇</span>After
+                </div>
+                <div class="place-btn" id="plEnd" onclick="setPlace('end')">
+                  <span class="pi">↓↓</span>At end
+                </div>
+              </div>
+              <div id="placeSectionWrap" style="display: none">
+                <label class="label" style="margin-bottom: 8px"
+                  >Relative to which section?</label
+                >
+                <div class="sec-list" id="placeSectionList"></div>
+              </div>
+            </div>
+
+            <div id="existCssWrap" style="display: none">
+              <div class="divider"></div>
+              <label class="label">CSS output file (for overrides)</label>
+              <div
+                class="file-list"
+                id="cssFileList"
+                style="margin-bottom: 16px"
+              ></div>
+            </div>
+            <div id="existJsWrap" style="display: none">
+              <div class="divider"></div>
+              <label class="label">JS output file</label>
+              <div class="file-list" id="jsFileList"></div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="btn-row">
+            <button class="btn btn-ghost" onclick="go(4)">← Back</button>
+            <button class="btn btn-primary" id="btnGen" onclick="generate()">
+              ⚙ Generate
+            </button>
+          </div>
+
+          <!-- Terminal output -->
+          <div class="terminal" id="terminal">
+            <div class="term-bar">
+              <div class="td" style="background: #f87171"></div>
+              <div class="td" style="background: #fbbf24"></div>
+              <div class="td" style="background: #34d399"></div>
+              <span class="term-title">section-generator output</span>
+            </div>
+            <div class="term-body" id="termBody"></div>
+          </div>
+
+          <div class="summary-grid" id="summaryGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.addEventListener("unhandledrejection", (e) => {
+        alert("IPC error: " + (e.reason?.message || e.reason));
+      });
+      // ── STATE ──────────────────────────────────────────────────────────────────
+      const S = {
+        htmlPath: "",
+        dir: "",
+        sections: [],
+        cssFiles: [],
+        htmlFiles: [],
+        jsFiles: [],
+        cloneIdx: -1,
+        newName: "",
+        newId: "",
+        wantCSS: false,
+        cssClasses: [],
+        cssVisual: [],
+        cssWrappers: [],
+        cssLayout: [],
+        cssOverrides: {},
+        activeChip: null,
+        activePanelResolved: null,
+        hasJS: false,
+        jsTokens: [],
+        jsMode: "same",
+        _jsChecked: false,
+        outputMode: "new",
+        placement: "end",
+        placementTarget: "",
+        existHtmlFile: "",
+        existCssFile: "",
+        existJsFile: "",
+        step: 1,
+      };
+
+      // ── UTILS ──────────────────────────────────────────────────────────────────
+      const $ = (id) => document.getElementById(id);
+      const toKebab = (s) =>
+        s
+          ? s
+              .toLowerCase()
+              .trim()
+              .replace(/\s+/g, "-")
+              .replace(/[^a-z0-9-]/g, "")
+              .replace(/-+/g, "-")
+          : "";
+
+      function showErr(id, msg) {
+        const el = $(id);
+        el.textContent = msg;
+        el.className = "err show";
+        setTimeout(() => {
+          el.className = "err";
+        }, 4000);
+      }
+
+      function updateTrack(n) {
+        for (let i = 1; i <= 5; i++) {
+          const b = $("b" + i),
+            nm = $("n" + i),
+            r = $("r" + i);
+          b.className =
+            "step-bubble" + (i < n ? " done" : i === n ? " active" : "");
+          b.textContent = i < n ? "✓" : i;
+          nm.className =
+            "step-label" + (i < n ? " done" : i === n ? " active" : "");
+          if (r) r.className = "step-rail" + (i < n ? " done" : "");
+        }
+      }
+
+      function autoId() {
+        const v = $("newName").value;
+        if (v) $("newId").value = toKebab(v) + "-section";
+      }
+      // ── PATH PREVIEW ──────────────────────────────────────────────────────────
+      function previewPath() {
+        const raw = $("htmlPath").value.trim();
+        const hint = $("pathHint");
+
+        if (!raw) {
+          hint.style.display = "none";
+          return;
+        }
+
+        // Split into directory + filename for display
+        const sep = raw.includes("\\") ? "\\" : "/";
+        const parts = raw.split(/[/\\]/);
+        const filename = parts.pop() || "";
+        const dir = parts.join(sep) + sep;
+
+        $("pathHintDir").textContent = dir;
+        $("pathHintFile").textContent = filename;
+        hint.style.display = "block";
+
+        // Warn if filename doesn't look like HTML
+        const input = $("htmlPath");
+        if (filename && !filename.toLowerCase().endsWith(".html")) {
+          input.style.borderColor = "var(--amber)";
+        } else {
+          input.style.borderColor = "";
+        }
+      }
+
+      // ── IPC bridge — uses preload-exposed API ──────────────────────────────────
+      const api = window.electronAPI;
+
+      // ── NAVIGATION ────────────────────────────────────────────────────────────
+      async function go(n) {
+        if (n > S.step && !validate(S.step)) return;
+        collect(S.step);
+        S.step = n;
+        document
+          .querySelectorAll(".page")
+          .forEach((p, i) => p.classList.toggle("active", i + 1 === n));
+        updateTrack(n);
+        if (n === 2) renderSections();
+        if (n === 3) await loadClasses();
+        if (n === 4) await loadJS();
+        if (n === 5) setupOutput();
+      }
+
+      function validate(n) {
+        if (n === 1 && !S.sections.length) {
+          showErr("e1", "Scan a project first.");
+          return false;
+        }
+        if (n === 2) {
+          if (S.cloneIdx < 0) {
+            showErr("e2", "Select a section to clone.");
+            return false;
+          }
+          if (!$("newName").value.trim()) {
+            showErr("e2", "Enter a display name for the new section.");
+            return false;
+          }
+          if (!$("newId").value.trim()) {
+            showErr("e2", "Enter a unique ID.");
+            return false;
+          }
+        }
+        if (n === 5) {
+          if (S.outputMode === "new" && !$("newHtmlFile").value.trim()) {
+            showErr("e5", "Enter an HTML filename.");
+            return false;
+          }
+          if (S.outputMode === "existing" && !S.existHtmlFile) {
+            showErr("e5", "Select an HTML file to inject into.");
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function collect(n) {
+        if (n === 2) {
+          S.newName = $("newName").value.trim();
+          S.newId = $("newId").value.trim();
+        }
+      }
+
+      // ── STEP 1: SCAN ──────────────────────────────────────────────────────────
+      async function doScan() {
+        const v = $("htmlPath").value.trim();
+        if (!v) {
+          showErr("e1", "Enter a file path.");
+          return;
+        }
+        S.htmlPath = v;
+
+        $("scanning").classList.add("show");
+        $("btnScan").disabled = true;
+
+        try {
+          const r = await api.scan({ file: v });
+          S.sections = r.sections || [];
+          S.cssFiles = r.cssFiles || [];
+          S.htmlFiles = r.htmlFiles || [];
+          S.jsFiles = r.jsFiles || [];
+          S.dir = r.dir || "";
+
+          $("cCSS").textContent = S.cssFiles.length;
+          $("cHTML").textContent = S.htmlFiles.length;
+          $("cJS").textContent = S.jsFiles.length;
+          $("cSEC").textContent = S.sections.length;
+          $("scanStats").classList.add("show");
+
+          if (!S.sections.length) {
+            showErr("e1", "No sections found in this HTML file.");
+            return;
+          }
+          setTimeout(() => go(2), 400);
+        } catch (err) {
+          showErr("e1", err.message);
+        } finally {
+          $("scanning").classList.remove("show");
+          $("btnScan").disabled = false;
+        }
+      }
+
+      // ── STEP 2: SECTION LIST ──────────────────────────────────────────────────
+      function renderSections() {
+        const el = $("secList");
+        el.innerHTML = "";
+        S.sections.forEach((s, i) => {
+          const d = document.createElement("div");
+          d.className = "sec-item" + (i === S.cloneIdx ? " sel" : "");
+          d.innerHTML = `
+            <div class="sec-num">${String(i + 1).padStart(2, "0")}</div>
+            <span class="sec-tag">&lt;${s.tag}&gt;</span>
+            <span class="sec-id">${s.id ? "#" + s.id : s.label}</span>
+            <span class="sec-cls">${s.cls ? "." + s.cls.split(" ")[0] : ""}</span>`;
+          d.onclick = () => {
+            el.querySelectorAll(".sec-item").forEach((x) =>
+              x.classList.remove("sel"),
+            );
+            d.classList.add("sel");
+            S.cloneIdx = i;
+            // Reset downstream state when section changes
+            S.cssClasses = [];
+            S.cssVisual = [];
+            S.cssWrappers = [];
+            S.cssLayout = [];
+            S.jsTokens = [];
+            S._jsChecked = false;
+            S.cssOverrides = {};
+            S.hasJS = false;
+            if (!$("newName").value) {
+              const base = (s.id || s.label || "section")
+                .replace(/-section$/, "")
+                .replace(/-/g, " ")
+                .replace(/\b\w/g, (c) => c.toUpperCase());
+              $("newName").value = base + " Copy";
+              $("newId").value = toKebab(base + " Copy") + "-section";
+            }
+          };
+          el.appendChild(d);
+        });
+      }
+
+      // ── STEP 3: CSS ───────────────────────────────────────────────────────────
+      function setCSSMode(want) {
+        S.wantCSS = want;
+        $("cssNo").classList.toggle("sel", !want);
+        $("cssYes").classList.toggle("sel", want);
+        $("cssEditWrap").style.display = want ? "block" : "none";
+      }
+
+      async function loadClasses() {
+        setCSSMode(S.wantCSS);
+        if (S.cssClasses.length || S.cssVisual.length || S.cssWrappers.length) {
+          renderChips();
+          return;
+        }
+        const sec = S.sections[S.cloneIdx];
+        $("cssLoading").classList.add("show");
+        try {
+          const r = await api.classes({ file: S.htmlPath, section: sec });
+          S.cssClasses = (r.classes || []).map((e) => e.cls);
+          S.cssVisual = r.visual || [];
+          S.cssWrappers = r.wrappers || [];
+          S.cssLayout = r.layout || [];
+          renderChips();
+        } catch (e) {
+          console.error(e);
+        } finally {
+          $("cssLoading").classList.remove("show");
+        }
+      }
+
+      function renderChips() {
+        const el = $("chipList");
+        el.innerHTML = "";
+        const hasEnriched = S.cssVisual.length || S.cssWrappers.length;
+
+        if (!S.cssClasses.length && !hasEnriched) {
+          el.innerHTML =
+            '<span style="color:var(--text3);font-size:12px">No classes found in this section.</span>';
+          return;
+        }
+
+        if (hasEnriched) {
+          const renderGroup = (label, color, items) => {
+            if (!items.length) return;
+            const g = document.createElement("div");
+            g.style.cssText = `width:100%;font-size:9px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:${color};margin-top:10px;margin-bottom:4px;`;
+            g.textContent = label;
+            el.appendChild(g);
+            items.forEach((entry) => {
+              const c = document.createElement("span");
+              c.className =
+                "chip" + (S.cssOverrides[entry.cls] ? " edited" : "");
+              c.id = "chip-" + entry.cls;
+              c.textContent = "." + entry.cls;
+              c.onclick = () => openPanel(entry.cls, entry.resolvedSelector);
+              el.appendChild(c);
+            });
+          };
+          renderGroup("Text & Visual", "var(--green)", S.cssVisual);
+          renderGroup("Wrappers", "var(--amber)", S.cssWrappers);
+          renderGroup("Layout", "var(--text3)", S.cssLayout);
+        } else {
+          S.cssClasses.forEach((cls) => {
+            const c = document.createElement("span");
+            c.className = "chip" + (S.cssOverrides[cls] ? " edited" : "");
+            c.id = "chip-" + cls;
+            c.textContent = "." + cls;
+            c.onclick = () => openPanel(cls, null);
+            el.appendChild(c);
+          });
+        }
+      }
+
+      function openPanel(cls, resolvedSelector) {
+        S.activeChip = cls;
+        S.activePanelResolved = resolvedSelector || null;
+        $("panelCls").textContent = "." + cls + " { }";
+        const existing = S.cssOverrides[cls];
+        $("panelTa").value = existing ? existing.css : "";
+        $("cssPanel").classList.add("open");
+        setTimeout(() => $("panelTa").focus(), 50);
+      }
+
+      function closePanel() {
+        $("cssPanel").classList.remove("open");
+        $("panelTa").value = "";
+        S.activeChip = null;
+        S.activePanelResolved = null;
+      }
+
+      function clearPanel() {
+        $("panelTa").value = "";
+      }
+
+      function savePanel() {
+        const cls = S.activeChip;
+        if (!cls) return;
+        const v = $("panelTa").value.trim();
+        if (v) {
+          S.cssOverrides[cls] = {
+            css: v,
+            resolvedSelector: S.activePanelResolved || null,
+          };
+        } else {
+          delete S.cssOverrides[cls];
+        }
+        renderChips();
+        closePanel();
+      }
+
+      // ── STEP 4: JS ────────────────────────────────────────────────────────────
+      async function loadJS() {
+        if (S._jsChecked) {
+          restoreJSUI();
+          return;
+        }
+
+        const sec = S.sections[S.cloneIdx];
+        $("jsLoading").classList.add("show");
+        $("jsNoneBox").style.display = "none";
+        $("jsHasBox").style.display = "none";
+
+        try {
+          const r = await api.jsCheck({ file: S.htmlPath, section: sec });
+          S.hasJS = r.hasJS || false;
+          S.jsTokens = r.tokens || [];
+          S._jsChecked = true;
+          restoreJSUI();
+        } catch (e) {
+          console.error(e);
+          S.hasJS = false;
+          S._jsChecked = true;
+          restoreJSUI();
+        } finally {
+          $("jsLoading").classList.remove("show");
+        }
+      }
+
+      function restoreJSUI() {
+        if (!S.hasJS) {
+          $("jsNoneBox").style.display = "block";
+          $("jsHasBox").style.display = "none";
+          return;
+        }
+        $("jsNoneBox").style.display = "none";
+        $("jsHasBox").style.display = "block";
+        setJSMode(S.jsMode || "same");
+      }
+
+      function setJSMode(m) {
+        S.jsMode = m;
+        $("jsSameTab").classList.toggle("sel", m === "same");
+        $("jsCustomTab").classList.toggle("sel", m === "custom");
+        $("jsSameView").style.display = m === "same" ? "block" : "none";
+        $("jsCustomView").style.display = m === "custom" ? "block" : "none";
+
+        if (m === "same") {
+          renderTokens();
+        } else if (!$("jsCustomEditor").value) {
+          $("jsCustomEditor").value =
+            `// JS for: ${S.newName}\nconst section = document.getElementById('${S.newId}');\nif (!section) return;\n\n// Your custom logic here...`;
+        }
+      }
+
+      function renderTokens() {
+        const el = $("jsTokenList");
+        if (!S.jsTokens.length) {
+          el.innerHTML = `<div class="notice warn"><span class="notice-icon">⚠</span><div>
+      JS was detected but selectors could not be automatically parsed.
+      Switch to <strong>Write my own</strong> mode.</div></div>`;
+          return;
+        }
+        el.innerHTML = "";
+        S.jsTokens.forEach((t) => {
+          const item = document.createElement("div");
+          item.className = "js-token";
+          item.innerHTML = `
+      <div class="js-token-head">
+        <span class="js-kind kind-${t.kind}">${escHtml(t.kind)}</span>
+        <span class="js-original">${escHtml(t.original)}</span>
+        <span class="js-hint">${escHtml(t.hint || "")}</span>
+      </div>
+      <div class="js-token-sub">
+        Will be renamed automatically in the cloned JS.
+      </div>`;
+          el.appendChild(item);
+        });
+      }
+      function escHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/"/g, "&quot;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      // ── STEP 5: OUTPUT ────────────────────────────────────────────────────────
+      function setupOutput() {
+        setMode(S.outputMode);
+        const kb = toKebab(S.newName);
+        if (!$("newHtmlFile").value) $("newHtmlFile").value = kb + ".html";
+        if (!$("newCssFile").value) $("newCssFile").value = kb + ".css";
+        if (!$("newJsFile").value) $("newJsFile").value = kb + ".js";
+
+        const hasCSSOverrides = Object.keys(S.cssOverrides).length > 0;
+        // jsMode "none" means user picked no-JS section or dismissed JS
+        const needsJS = S.hasJS && S.jsMode !== "none";
+
+        $("newCssFileWrap").style.display = hasCSSOverrides ? "block" : "none";
+        $("newJsFileWrap").style.display = needsJS ? "block" : "none";
+
+        buildFileList("htmlFileList", S.htmlFiles, "existHtmlFile", (f) => {
+          S.existHtmlFile = f;
+          $("placementWrap").style.display = "block";
+          renderPlacementSections();
+        });
+
+        if (hasCSSOverrides) {
+          $("existCssWrap").style.display = "block";
+          buildFileList("cssFileList", S.cssFiles, "existCssFile", (f) => {
+            S.existCssFile = f;
+          });
+        } else {
+          $("existCssWrap").style.display = "none";
+        }
+
+        if (needsJS) {
+          $("existJsWrap").style.display = "block";
+          buildFileList("jsFileList", S.jsFiles, "existJsFile", (f) => {
+            S.existJsFile = f;
+          });
+        } else {
+          $("existJsWrap").style.display = "none";
+        }
+      }
+
+      function setMode(m) {
+        S.outputMode = m;
+        $("tabNew").classList.toggle("sel", m === "new");
+        $("tabExist").classList.toggle("sel", m === "existing");
+        $("newFileWrap").style.display = m === "new" ? "block" : "none";
+        $("existWrap").style.display = m === "existing" ? "block" : "none";
+      }
+
+      function setPlace(p) {
+        S.placement = p;
+        ["plBefore", "plAfter", "plEnd"].forEach((id) =>
+          $(id).classList.remove("sel"),
+        );
+        $(
+          p === "before" ? "plBefore" : p === "after" ? "plAfter" : "plEnd",
+        ).classList.add("sel");
+        $("placeSectionWrap").style.display =
+          p === "before" || p === "after" ? "block" : "none";
+        if (p === "before" || p === "after") renderPlacementSections();
+      }
+
+      function renderPlacementSections() {
+        const el = $("placeSectionList");
+        el.innerHTML = "";
+        S.sections.forEach((s) => {
+          const d = document.createElement("div");
+          d.className =
+            "sec-item" + (S.placementTarget === s.label ? " sel" : "");
+          d.innerHTML = `<span class="sec-tag">&lt;${s.tag}&gt;</span> <span class="sec-id">${s.id || s.label}</span>`;
+          d.onclick = () => {
+            el.querySelectorAll(".sec-item").forEach((x) =>
+              x.classList.remove("sel"),
+            );
+            d.classList.add("sel");
+            S.placementTarget = s.label;
+          };
+          el.appendChild(d);
+        });
+      }
+
+      function buildFileList(elId, files, stateKey, onSel) {
+        const el = $(elId);
+        el.innerHTML = "";
+        if (!files.length) {
+          el.innerHTML =
+            '<div style="color:var(--text3);font-size:12px;padding:8px">No files found.</div>';
+          return;
+        }
+        files.forEach((f) => {
+          const name = f.split(/[/\\]/).pop();
+          const rest = f.replace(/[/\\][^/\\]+$/, "");
+          const d = document.createElement("div");
+          d.className = "file-item" + (S[stateKey] === f ? " sel" : "");
+          d.innerHTML = `<span class="fname">${name}</span><span class="fpath">${rest}</span>`;
+          d.onclick = () => {
+            el.querySelectorAll(".file-item").forEach((x) =>
+              x.classList.remove("sel"),
+            );
+            d.classList.add("sel");
+            S[stateKey] = f;
+            onSel(f);
+          };
+          el.appendChild(d);
+        });
+      }
+
+      function absPath(filename) {
+        if (!filename) return "";
+        if (filename.startsWith("/") || /^[A-Za-z]:/.test(filename))
+          return filename;
+        return (
+          S.dir +
+          (S.dir.endsWith("/") || S.dir.endsWith("\\") ? "" : "/") +
+          filename
+        );
+      }
+
+      // ── GENERATE ──────────────────────────────────────────────────────────────
+      async function generate() {
+        if (!validate(5)) return;
+
+        const btn = $("btnGen");
+        btn.disabled = true;
+        const terminal = $("terminal"),
+          body = $("termBody");
+        terminal.classList.add("show");
+        body.innerHTML = "";
+        $("summaryGrid").className = "summary-grid";
+
+        const sec = S.sections[S.cloneIdx] || {};
+        const hasCSSOverrides = Object.keys(S.cssOverrides).length > 0;
+        const needsJS = S.hasJS && S.jsMode !== "none";
+
+        // ── Resolve output paths ────────────────────────────────────────────
+        const outHTMLPath =
+          S.outputMode === "new"
+            ? absPath($("newHtmlFile").value)
+            : S.existHtmlFile;
+
+        const outCSSPath = hasCSSOverrides
+          ? S.outputMode === "new"
+            ? absPath($("newCssFile").value)
+            : S.existCssFile
+          : null;
+
+        const outJSPath = needsJS
+          ? S.outputMode === "new"
+            ? absPath($("newJsFile").value)
+            : S.existJsFile
+          : null;
+
+        // ── Build CSS rules ─────────────────────────────────────────────────
+        const customRules = Object.entries(S.cssOverrides).map(
+          ([cls, entry]) => ({
+            cls,
+            resolvedSelector: entry.resolvedSelector || null,
+            props: entry.css
+              .split("\n")
+              .map((l) => l.trim())
+              .filter(Boolean)
+              .map((l) => (l.endsWith(";") ? l : l + ";")),
+          }),
+        );
+
+        // ── Build payload ───────────────────────────────────────────────────
+        // jsMode is "same" (auto), "custom", or "none" (no JS on section).
+        // When hasJS is false we force "none" so core skips JS entirely.
+        const effectiveJsMode = !S.hasJS ? "none" : S.jsMode;
+
+        const payload = {
+          file: S.htmlPath,
+          clone: sec.id ? `#${sec.id}` : sec.label,
+          name: S.newName,
+          jsMode: effectiveJsMode,
+          placement: {
+            type: S.outputMode === "existing" ? S.placement : "end",
+            target: S.outputMode === "existing" ? S.placementTarget : "",
+          },
+          outHTML: {
+            mode: S.outputMode === "new" ? "new" : "inject",
+            filePath: outHTMLPath,
+          },
+          outCSS: outCSSPath ? { filePath: outCSSPath } : null,
+          outJS: outJSPath ? { filePath: outJSPath } : null,
+          customRules,
+          jsCustomCode:
+            effectiveJsMode === "custom" ? $("jsCustomEditor").value : null,
+        };
+
+        const print = (text, cls = "") =>
+          new Promise((r) => {
+            body.innerHTML += `<div class="tl ${cls}">${text}</div>`;
+            body.scrollTop = body.scrollHeight;
+            setTimeout(r, 60);
+          });
+
+        await print("▶ Starting generation…", "gold");
+        await print(`  Section: "${S.newName}"`, "dim");
+        await print(`  CSS overrides: ${customRules.length}`, "dim");
+        await print(`  JS mode: ${effectiveJsMode}`, "dim");
+
+        try {
+          const data = await api.generate(payload);
+          await print("", "");
+          await print("✔ Section generated successfully!", "ok");
+          if (data.outHTML)
+            await print(
+              `  HTML → ${data.outHTML.split(/[/\\]/).pop()}`,
+              "info",
+            );
+          if (data.outCSS)
+            await print(`  CSS  → ${data.outCSS.split(/[/\\]/).pop()}`, "info");
+          if (data.outJS)
+            await print(`  JS   → ${data.outJS.split(/[/\\]/).pop()}`, "info");
+          await print(`  New ID: #${data.newId}`, "dim");
+
+          $("summaryGrid").innerHTML = `
+            <div class="sum-card"><div class="sum-label">Name</div><div class="sum-val">${escHtml(S.newName)}</div></div>
+            <div class="sum-card"><div class="sum-label">ID</div><div class="sum-val">#${escHtml(data.newId)}</div></div>
+            ${data.outCSS ? `<div class="sum-card"><div class="sum-label">CSS</div><div class="sum-val">${data.outCSS.split(/[/\\]/).pop()}</div></div>` : ""}
+            ${data.outJS ? `<div class="sum-card"><div class="sum-label">JS</div><div class="sum-val">${data.outJS.split(/[/\\]/).pop()}</div></div>` : ""}
+          `;
+          $("summaryGrid").className = "summary-grid show";
+        } catch (err) {
+          await print(`✖ Error: ${escHtml(err.message)}`, "err");
+        } finally {
+          btn.disabled = false;
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+these the clone section task:
+first user will select the project path than after scanning that project it will ask which
+section u want to clone after selecting the section it will move to next it will ask if u want to make change in css if the user say yes than it will ask the classname it want to make change after that it will fetch the js file if that clone file have the js related to
+that section here the user will get two option if they want to write the js by there self
+that let them write otherwise if use select the same as section than it will generate same
+logic as the copied section but the name will be different of the copied section
+than it will ask where to add these code in currect file or create new file & if the user
+select new file than also dont write the complete js just the new only
