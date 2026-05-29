@@ -1,96 +1,91 @@
-# Section Generator v3.2
+# ⚡ Section Generator v2.0
 
-Clone, rename and inject CSS-matched HTML sections — via **CLI** or **GUI**.
+> Clone any HTML section with its CSS & JavaScript intact — automatically. No broken selectors. No duplicate IDs. No style bleeding.
 
 ---
 
-## Install
+## The Problem
 
-```
+Every frontend developer knows this pain:
+
+- You find a perfect section in your old project
+- You copy the HTML
+- Then spend the next hour fixing:
+  - ❌ Broken CSS class names
+  - ❌ JS selectors pointing to wrong elements
+  - ❌ Duplicate IDs causing conflicts
+  - ❌ Styles bleeding into other sections
+
+**Section Generator solves all of this in 5 steps.**
+
+---
+
+## Features
+
+- ✅ Auto-scans your entire HTML project
+- ✅ Clones any section with CSS & JS intact
+- ✅ Remaps all JS selectors automatically
+- ✅ Injects at exact position in your HTML
+- ✅ Override CSS class-by-class for the clone
+- ✅ Write custom JS or auto-generate from source logic
+- ✅ No installation needed — just download and run
+
+---
+
+## Option 1 — Download & Run (No Setup)
+
+Download the `.exe` and run it directly — no Node.js or npm required.
+
+🔗 [Download Section Generator V2.0](https://lnkd.in/g8TJeQ3m)
+
+---
+
+## Option 2 — Run from Source
+
+```bash
+# Install dependencies
 npm install
+
+# Start the desktop app
+npm start
+```
+
+The app will open as a desktop window powered by Electron.
+
+---
+
+## How It Works
+
+```
+1. SCAN     → Point the tool at your HTML file
+2. SELECT   → Pick the section you want to clone
+3. CSS      → Optionally override styles class-by-class
+4. JS       → Auto-detect JS or write your own
+5. GENERATE → Clean, conflict-free section injected at exact position
 ```
 
 ---
 
-## GUI (recommended)
+## Tech Stack
 
-```
-node server.js
-```
-
-Open **http://localhost:3000** in your browser.
-
-The GUI will:
-
-1. Scan your project from the path you enter
-2. Let you pick a section to clone
-3. Ask where to place it
-4. Ask where to save the HTML/CSS output
-5. Let you add CSS overrides class-by-class
-6. Hit **Generate** — files are written on the server, no copy-paste needed
+| Layer | Technology |
+|---|---|
+| Desktop App | Electron.js |
+| Server | Node.js, Express.js |
+| HTML Parsing | Cheerio.js |
+| Bundler | esbuild |
+| Frontend | HTML, CSS, JavaScript |
 
 ---
 
-## CLI
+## License
 
-### List sections
-
-```
-node cli.js list --file index.html
-```
+MIT — free to use, modify, and share. See [LICENSE](./LICENSE) for details.
 
 ---
 
-### Add section — Interactive mode
+## Author
 
-Prompts you through placement and output step by step:
+**Surbhi Jha** — Full Stack Developer & MCA Student
 
-```
-node cli.js add section --file index.html --clone heroSection --name "New Hero"
-```
-
----
-
-### Add section — Non-interactive mode (all on ONE line)
-
-Works on **Windows CMD, PowerShell, bash, zsh** — no backslash continuation needed:
-
-```
-node cli.js add section --file index.html --clone lodges-section --name "Lodges Copy" --placement before --target gallery-section --html-out lodges-copy.html --html-mode new --css-out lodges-copy.css --css-mode new
-```
-
-#### All flags
-
-| Flag          | Values                     | Notes                                   |
-| ------------- | -------------------------- | --------------------------------------- |
-| `--file`      | path                       | Source HTML file (required)             |
-| `--clone`     | id or class                | Section to clone (required)             |
-| `--name`      | string                     | New section name (required)             |
-| `--placement` | `before` / `after` / `end` | Triggers non-interactive mode           |
-| `--target`    | section label              | Required when placement is before/after |
-| `--html-out`  | filename or abs path       | HTML output file                        |
-| `--html-mode` | `new` / `inject`           | Create or inject into existing          |
-| `--css-out`   | filename or abs path       | CSS output file                         |
-| `--css-mode`  | `new` / `append`           | Create or append to existing            |
-
-> **Windows tip:** never use `\` line continuation in CMD.  
-> Put all flags on **one line** and it works perfectly.
-
----
-
-## Architecture
-
-```
-core.js    — shared engine (scan, clone, CSS, write)
-cli.js     — terminal interface (interactive + non-interactive)
-server.js  — Express API server for the GUI
-index.html — GUI wizard (calls /api/scan, /api/classes, /api/generate)
-```
-
-### API endpoints (server.js)
-
-| Method | Path            | Body              | Returns                                  |
-| ------ | --------------- | ----------------- | ---------------------------------------- |
-| POST   | `/api/scan`     | `{ file }`        | `{ sections, cssFiles, htmlFiles, dir }` |
-| POST   | `/api/classes`  | `{ file, clone }` | `{ classes, oldPrefix }`                 |
-| POST   | `/api/generate` | full opts object  | `{ ok, result }`                         |
+[LinkedIn](https://linkedin.com/in/surbhi-jha-65000a2a3) · [GitHub](https://github.com/sjha1101)
